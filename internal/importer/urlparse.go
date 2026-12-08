@@ -177,3 +177,6 @@ func splitList(s string) []string {
 	}
 	return out
 }
+
+// DecodeBase64 is the forgiving base64 decoder used for links.
+func DecodeBase64(s string) ([]byte, bool) { return decodeB64(s) }
