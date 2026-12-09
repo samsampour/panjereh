@@ -94,6 +94,12 @@ func main() {
 	}
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "panjereh:", err)
+		if cmd == "gui" || cmd == "ui" {
+			// Started from the app menu there is no terminal to read this.
+			if path, e := exec.LookPath("notify-send"); e == nil {
+				exec.Command(path, "-i", "panjereh", "Panjereh", err.Error()).Run()
+			}
+		}
 		os.Exit(1)
 	}
 }
