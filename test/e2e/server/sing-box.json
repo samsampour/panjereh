@@ -1,0 +1,20 @@
+{
+  "log": { "level": "warn" },
+  "inbounds": [
+    {
+      "type": "vless",
+      "listen": "::",
+      "listen_port": 10443,
+      "users": [{ "uuid": "d342d11e-d424-4583-b36e-524ab1f0afa4" }],
+      "transport": { "type": "ws", "path": "/ws" }
+    },
+    {
+      "type": "trojan",
+      "listen": "::",
+      "listen_port": 10445,
+      "users": [{ "password": "trojan-pass" }],
+      "transport": { "type": "grpc", "service_name": "svc" }
+    }
+  ],
+  "outbounds": [{ "type": "direct" }]
+}

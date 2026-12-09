@@ -1,0 +1,12 @@
+{
+  "log": { "loglevel": "warning" },
+  "inbounds": [
+    {
+      "port": 10444,
+      "protocol": "vless",
+      "settings": { "clients": [{ "id": "d342d11e-d424-4583-b36e-524ab1f0afa4" }], "decryption": "none" },
+      "streamSettings": { "network": "xhttp", "xhttpSettings": { "path": "/x" } }
+    }
+  ],
+  "outbounds": [{ "protocol": "freedom" }]
+}
