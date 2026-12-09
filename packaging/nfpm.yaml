@@ -1,0 +1,54 @@
+# deb and rpm packages. scripts/build-release.sh fills in ${PJ_*} and runs nfpm.
+name: panjereh
+arch: ${PJ_ARCH}
+platform: linux
+version: ${PJ_VERSION}
+section: net
+priority: optional
+maintainer: samsampour <89391868+samsampour@users.noreply.github.com>
+homepage: https://github.com/samsampour/panjereh
+license: GPL-3.0-or-later
+description: |
+  VPN client for Linux: SSH tunnels with payload, SNI, proxy, UDPGW and
+  DNSTT, V2Ray-family share links (VLESS, VMess, Trojan, Shadowsocks,
+  Hysteria2, TUIC, WireGuard), subscriptions, a kill switch and per-app
+  routing, with a command line and a simple graphical interface.
+overrides:
+  deb:
+    depends: [iproute2]
+    recommends: [nftables]
+  rpm:
+    depends: [iproute]
+    recommends: [nftables]
+contents:
+  - src: ${PJ_STAGE}/panjereh
+    dst: /usr/bin/panjereh
+    file_info: { mode: 0755 }
+  - src: ${PJ_STAGE}/sing-box
+    dst: /usr/lib/panjereh/sing-box
+    file_info: { mode: 0755 }
+  - src: ${PJ_STAGE}/xray
+    dst: /usr/lib/panjereh/xray
+    file_info: { mode: 0755 }
+  - src: ${PJ_STAGE}/dnstt-client
+    dst: /usr/lib/panjereh/dnstt-client
+    file_info: { mode: 0755 }
+  - src: packaging/panjereh.service
+    dst: /usr/lib/systemd/system/panjereh.service
+    file_info: { mode: 0644 }
+  - src: packaging/panjereh.desktop
+    dst: /usr/share/applications/panjereh.desktop
+    file_info: { mode: 0644 }
+  - src: packaging/panjereh.svg
+    dst: /usr/share/icons/hicolor/scalable/apps/panjereh.svg
+    file_info: { mode: 0644 }
+  - src: ${PJ_STAGE}/NOTICE
+    dst: /usr/share/doc/panjereh/NOTICE
+    file_info: { mode: 0644 }
+  - src: LICENSE
+    dst: /usr/share/doc/panjereh/LICENSE
+    file_info: { mode: 0644 }
+scripts:
+  postinstall: packaging/postinstall.sh
+  preremove: packaging/preremove.sh
+  postremove: packaging/postremove.sh

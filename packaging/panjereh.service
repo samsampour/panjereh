@@ -1,0 +1,21 @@
+[Unit]
+Description=Panjereh VPN client
+Documentation=https://github.com/samsampour/panjereh
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/panjereh daemon
+# A crash restarts the daemon; with the kill switch on it keeps blocking
+# and reconnects. A normal stop disconnects and removes every rule.
+Restart=on-failure
+RestartSec=2
+KillMode=mixed
+TimeoutStopSec=15
+LimitNOFILE=1048576
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

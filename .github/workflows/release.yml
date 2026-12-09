@@ -1,0 +1,30 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - run: go test ./...
+      - run: go install github.com/goreleaser/nfpm/v2/cmd/nfpm@v2.49.0
+      - name: Build
+        run: |
+          scripts/build-release.sh "$GITHUB_REF_NAME" amd64
+          scripts/build-release.sh "$GITHUB_REF_NAME" arm64
+          cd dist && sha256sum * > SHA256SUMS && cat SHA256SUMS
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sed "s/{{VERSION}}/${GITHUB_REF_NAME#v}/g" packaging/release-notes.md > notes.md
+          gh release create "$GITHUB_REF_NAME" dist/* --title "Panjereh $GITHUB_REF_NAME" --notes-file notes.md

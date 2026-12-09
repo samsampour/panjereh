@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Panjereh
+Name[fa]=پنجره
+GenericName=VPN client
+GenericName[fa]=کلاینت VPN
+Comment=Connect through SSH, V2Ray links and subscriptions
+Comment[fa]=اتصال با SSH، لینک‌های V2Ray و اشتراک‌ها
+Exec=panjereh gui
+Icon=panjereh
+Terminal=false
+Categories=Network;
+Keywords=vpn;ssh;proxy;v2ray;vless;tunnel;
+StartupWMClass=panjereh
