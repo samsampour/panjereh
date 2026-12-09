@@ -32,16 +32,24 @@
 
 روی هر توزیعی که systemd دارد (اوبونتو، دبیان، مینت، فدورا، آرچ، اوپن‌سوزه و …):
 
+<div dir="ltr">
+
 ```sh
 curl -fsSL https://raw.githubusercontent.com/samsampour/panjereh/main/install.sh | sudo sh
 ```
 
+</div>
+
 یا بستهٔ مناسب را از [Releases](https://github.com/samsampour/panjereh/releases) بگیر:
+
+<div dir="ltr">
 
 ```sh
 sudo apt install ./panjereh_*_amd64.deb      # اوبونتو، دبیان، مینت
 sudo dnf install ./panjereh-*.x86_64.rpm     # فدورا
 ```
+
+</div>
 
 بعد از نصب یک بار از حساب کاربری خارج شو و دوباره وارد شو تا بدون `sudo` کار کند. بعد «پنجره» را از منوی برنامه‌ها باز کن.
 
@@ -54,6 +62,8 @@ sudo dnf install ./panjereh-*.x86_64.rpm     # فدورا
 «پنجره» را از منو باز کن یا بنویس `panjereh gui`. در بخش «افزودن» لینک یا متن اکانت را بچسبان، یا فرم SSH را پر کن. بعد سرور را انتخاب کن و دکمهٔ بزرگ را بزن.
 
 ### خط فرمان
+
+<div dir="ltr">
 
 ```sh
 # اکانت SSH
@@ -83,13 +93,19 @@ panjereh set bypass-iran on
 panjereh logs -f
 ```
 
+</div>
+
 همهٔ دستورها: `panjereh help`.
 
 ### لینک SSH
 
+<div dir="ltr">
+
 ```
 ssh://USER:PASS@HOST:PORT?sni=zula.ir&payload=...&proxy=HOST:PORT&udpgw=7300&connections=2#NAME
 ```
+
+</div>
 
 | پارامتر | معنی |
 |---|---|
@@ -108,6 +124,8 @@ ssh://USER:PASS@HOST:PORT?sni=zula.ir&payload=...&proxy=HOST:PORT&udpgw=7300&con
 
 ## چطور کار می‌کند
 
+<div dir="ltr">
+
 ```
 panjereh (CLI / صفحهٔ گرافیکی)  ──Unix socket──▶  panjereh daemon (systemd, root)
                                                     ├─ موتور SSH داخلی (Go): پیلود، TLS، پروکسی، UDPGW
@@ -115,6 +133,8 @@ panjereh (CLI / صفحهٔ گرافیکی)  ──Unix socket──▶  panjereh
                                                     ├─ Xray: فقط برای XHTTP، mKCP و VLESS encryption
                                                     └─ nftables/iptables: کیل‌سوییچ
 ```
+
+</div>
 
 - سرویس با دسترسی root اجرا می‌شود. اعضای گروه `panjereh` بدون `sudo` با آن کار می‌کنند.
 - صفحهٔ گرافیکی فقط روی `127.0.0.1` است. با یک کد یک‌بارمصرف باز می‌شود که فقط از راه سوکت داده می‌شود، پس سایت‌ها و کاربران دیگر به آن دسترسی ندارند.
@@ -125,10 +145,14 @@ panjereh (CLI / صفحهٔ گرافیکی)  ──Unix socket──▶  panjereh
 
 به Go 1.27 نیاز دارد:
 
+<div dir="ltr">
+
 ```sh
 go build -o panjereh ./cmd/panjereh
 scripts/build-release.sh 0.1.0 amd64     # بستهٔ کامل همراه با sing-box، Xray و dnstt-client
 ```
+
+</div>
 
 برنامه sing-box و Xray را این‌جاها پیدا می‌کند، به همین ترتیب:
 
@@ -139,10 +163,14 @@ scripts/build-release.sh 0.1.0 amd64     # بستهٔ کامل همراه با s
 
 ## تست
 
+<div dir="ltr">
+
 ```sh
 go test ./...
 bash test/e2e/run.sh      # در Docker: سرور SSH، VLESS، Trojan و Xray واقعی
 ```
+
+</div>
 
 تست کامل این‌ها را بررسی می‌کند:
 
