@@ -109,6 +109,9 @@ func parseV2URL(s string, kind profile.Kind) (*profile.Profile, error) {
 	px.SpiderX = l.q("spx", "spiderx")
 	px.Flow = l.q("flow")
 	px.Encryption = l.q("encryption")
+	if px.Encryption == "none" {
+		px.Encryption = ""
+	}
 	px.Insecure = l.qBool("allowinsecure", "insecure", "allow_insecure", "skip-cert-verify")
 	px.Host = l.q("host", "authority")
 	px.Path = l.q("path")
