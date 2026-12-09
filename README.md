@@ -66,8 +66,7 @@ sudo dnf install ./panjereh-*.x86_64.rpm     # فدورا
 <div dir="ltr">
 
 ```sh
-# اکانت SSH
-panjereh add-ssh --name Germany --host de.example.com --user ali --pass 1234 --udpgw 7300
+panjereh add-ssh --name Germany --host de.example.com --user ali --pass 1234 --udpgw 7300   # اکانت SSH
 panjereh add-ssh --host 1.2.3.4 --port 443 --user ali --pass 1234 --sni zula.ir           # SSL + SNI
 panjereh add-ssh --host 1.2.3.4 --port 80 --user ali --pass 1234 --ws                     # وب‌سوکت
 panjereh add-ssh --host 1.2.3.4 --user ali --pass 1234 --proxy 10.0.0.1:8080 \
