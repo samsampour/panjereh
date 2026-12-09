@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پنجره</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img src="icon.svg" alt="" width="28" height="28">
+    <span data-i18n="app">پنجره</span>
+  </div>
+  <button id="lang" class="ghost small" type="button">English</button>
+</header>
+
+<main>
+  <section class="status card" id="status">
+    <button id="power" class="power" type="button" aria-live="polite">
+      <span class="power-ring"></span>
+      <span class="power-label" id="power-label"></span>
+    </button>
+    <div class="status-info">
+      <div class="state" id="state-text"></div>
+      <div class="profile-name" id="state-profile"></div>
+      <div class="meter">
+        <span><b data-i18n="down">دانلود</b> <span id="down-rate">0</span></span>
+        <span><b data-i18n="up">آپلود</b> <span id="up-rate">0</span></span>
+        <span><b data-i18n="total">مجموع</b> <span id="total">0</span></span>
+      </div>
+      <div class="status-extra">
+        <span id="ks-badge" class="badge warn hidden" data-i18n="ksActive">کیل‌سوییچ فعال</span>
+        <span id="mode-badge" class="badge"></span>
+        <button id="test" class="ghost small" type="button" data-i18n="test">تست اتصال</button>
+        <span id="test-result" class="muted"></span>
+      </div>
+      <div class="error hidden" id="state-error"></div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="servers" data-i18n="tabServers" type="button">سرورها</button>
+    <button class="tab" data-tab="add" data-i18n="tabAdd" type="button">افزودن</button>
+    <button class="tab" data-tab="subs" data-i18n="tabSubs" type="button">اشتراک‌ها</button>
+    <button class="tab" data-tab="split" data-i18n="tabSplit" type="button">برنامه‌ها</button>
+    <button class="tab" data-tab="settings" data-i18n="tabSettings" type="button">تنظیمات</button>
+    <button class="tab" data-tab="logs" data-i18n="tabLogs" type="button">گزارش</button>
+  </nav>
+
+  <!-- Servers -->
+  <section class="panel card" id="tab-servers">
+    <div class="toolbar">
+      <input id="search" type="search" data-i18n-ph="search" placeholder="جستجو">
+      <button id="ping-all" type="button" data-i18n="pingAll">پینگ همه</button>
+    </div>
+    <div id="profile-list" class="list"></div>
+    <p class="empty hidden" id="no-profiles" data-i18n="noProfiles">هنوز سروری نداری. از «افزودن» لینک یا اکانت SSH اضافه کن.</p>
+  </section>
+
+  <!-- Add -->
+  <section class="panel card hidden" id="tab-add">
+    <h2 data-i18n="importTitle">وارد کردن</h2>
+    <p class="muted" data-i18n="importHelp">لینک‌ها (vless, vmess, trojan, ss, hy2, tuic, ssh, wireguard)، لینک اشتراک، فایل کانفیگ، یا متن اکانت SSH را اینجا بچسبان.</p>
+    <textarea id="import-text" rows="5" dir="ltr" spellcheck="false"></textarea>
+    <div class="row">
+      <button id="import-btn" class="primary" type="button" data-i18n="import">وارد کن</button>
+      <label class="file-btn"><span data-i18n="fromFile">از فایل…</span><input id="import-file" type="file" accept=".txt,.conf,.json,.ovpn"></label>
+      <span id="import-result" class="muted"></span>
+    </div>
+
+    <h2 id="ssh-title" data-i18n="sshTitle">اکانت SSH</h2>
+    <form id="ssh-form" class="grid" autocomplete="off">
+      <input type="hidden" name="id">
+      <label><span data-i18n="name">نام</span><input name="name" required></label>
+      <label><span data-i18n="mode">حالت</span>
+        <select name="mode">
+          <option value="direct" data-i18n="mDirect">مستقیم</option>
+          <option value="tls" data-i18n="mTLS">SSL / TLS (SNI)</option>
+          <option value="payload" data-i18n="mPayload">HTTP پیلود</option>
+          <option value="tls-payload" data-i18n="mTLSPayload">SSL + پیلود</option>
+          <option value="ws" data-i18n="mWS">وب‌سوکت</option>
+          <option value="proxy" data-i18n="mProxy">پروکسی + پیلود</option>
+          <option value="dnstt" data-i18n="mDNSTT">DNSTT (SlowDNS)</option>
+        </select>
+      </label>
+      <label><span data-i18n="host">آدرس سرور</span><input name="host" dir="ltr" required></label>
+      <label><span data-i18n="port">پورت</span><input name="port" type="number" min="1" max="65535" value="22" dir="ltr" required></label>
+      <label><span data-i18n="user">نام کاربری</span><input name="user" dir="ltr" required></label>
+      <label><span data-i18n="password">رمز</span><input name="password" type="password" dir="ltr"></label>
+      <label class="m-tls"><span>SNI</span><input name="sni" dir="ltr" placeholder="example.com"></label>
+      <label class="m-proxy"><span data-i18n="proxyHost">پروکسی (آدرس)</span><input name="proxy_host" dir="ltr"></label>
+      <label class="m-proxy"><span data-i18n="proxyPort">پروکسی (پورت)</span><input name="proxy_port" type="number" min="1" max="65535" dir="ltr"></label>
+      <label class="wide m-payload"><span data-i18n="payload">پیلود</span>
+        <textarea name="payload" rows="3" dir="ltr" spellcheck="false"></textarea>
+        <span class="presets">
+          <button type="button" class="ghost small" data-preset="ws">WebSocket</button>
+          <button type="button" class="ghost small" data-preset="connect">CONNECT</button>
+          <button type="button" class="ghost small" data-preset="get">GET + Host</button>
+        </span>
+      </label>
+      <label class="m-dnstt"><span data-i18n="dnsttDomain">دامنه DNSTT</span><input name="dnstt_domain" dir="ltr"></label>
+      <label class="m-dnstt"><span data-i18n="dnsttKey">کلید عمومی DNSTT</span><input name="dnstt_pubkey" dir="ltr"></label>
+      <label class="m-dnstt"><span data-i18n="dnsttResolver">ریزالور DNSTT</span><input name="dnstt_resolver" dir="ltr" value="udp:8.8.8.8:53"></label>
+      <label><span data-i18n="udpgw">پورت UDPGW</span><input name="udpgw" type="number" min="0" max="65535" dir="ltr" placeholder="7300"></label>
+      <label><span data-i18n="connections">تعداد اتصال</span><input name="connections" type="number" min="1" max="8" value="1" dir="ltr"></label>
+      <label class="check wide"><input name="skip_host_key" type="checkbox"><span data-i18n="skipHostKey">کلید سرور بررسی نشود (توصیه نمی‌شود)</span></label>
+      <div class="row wide">
+        <button class="primary" type="submit" data-i18n="save">ذخیره</button>
+        <button id="ssh-cancel" class="ghost hidden" type="button" data-i18n="cancel">انصراف</button>
+        <span id="ssh-result" class="muted"></span>
+      </div>
+    </form>
+  </section>
+
+  <!-- Subscriptions -->
+  <section class="panel card hidden" id="tab-subs">
+    <form id="sub-form" class="row">
+      <input name="url" type="url" dir="ltr" required data-i18n-ph="subURL" placeholder="https://...">
+      <input name="name" data-i18n-ph="nameOptional" placeholder="نام (اختیاری)">
+      <button class="primary" type="submit" data-i18n="add">افزودن</button>
+      <button id="sub-update-all" type="button" data-i18n="updateAll">به‌روزرسانی همه</button>
+    </form>
+    <p id="sub-result" class="muted"></p>
+    <div id="sub-list" class="list"></div>
+  </section>
+
+  <!-- Split tunnelling -->
+  <section class="panel card hidden" id="tab-split">
+    <p class="muted" data-i18n="splitHelp">مشخص کن کدام برنامه‌ها از VPN رد شوند.</p>
+    <div class="segmented" id="split-mode">
+      <label><input type="radio" name="split" value="off"><span data-i18n="splitOff">همه برنامه‌ها از VPN</span></label>
+      <label><input type="radio" name="split" value="bypass"><span data-i18n="splitBypass">این برنامه‌ها بدون VPN</span></label>
+      <label><input type="radio" name="split" value="only"><span data-i18n="splitOnly">فقط این برنامه‌ها با VPN</span></label>
+    </div>
+    <div id="split-apps" class="chips"></div>
+    <form id="split-form" class="row">
+      <input name="app" list="app-options" dir="ltr" required data-i18n-ph="appPlaceholder" placeholder="firefox یا /usr/bin/curl">
+      <datalist id="app-options"></datalist>
+      <button class="primary" type="submit" data-i18n="add">افزودن</button>
+    </form>
+    <h3 data-i18n="installedApps">برنامه‌های نصب‌شده</h3>
+    <div id="installed-apps" class="app-grid"></div>
+  </section>
+
+  <!-- Settings -->
+  <section class="panel card hidden" id="tab-settings">
+    <form id="settings-form" class="grid">
+      <label><span data-i18n="connMode">نوع اتصال</span>
+        <select name="mode">
+          <option value="tun" data-i18n="modeTun">کل سیستم (TUN)</option>
+          <option value="proxy" data-i18n="modeProxy">فقط پروکسی محلی</option>
+        </select>
+      </label>
+      <label><span data-i18n="proxyPortLocal">پورت پروکسی محلی</span><input name="proxy_port" type="number" min="1" max="65535" dir="ltr"></label>
+      <label class="check"><input name="kill_switch" type="checkbox"><span data-i18n="killSwitch">کیل‌سوییچ (قطع اینترنت اگر VPN قطع شد)</span></label>
+      <label class="check"><input name="allow_lan" type="checkbox"><span data-i18n="allowLAN">دسترسی به شبکه محلی</span></label>
+      <label class="check"><input name="bypass_iran" type="checkbox"><span data-i18n="bypassIran">سایت‌های ایرانی (.ir) بدون VPN</span></label>
+      <label class="check"><input name="proxy_share" type="checkbox"><span data-i18n="share">اشتراک پروکسی با دستگاه‌های دیگر</span></label>
+      <label class="check"><input name="auto_connect" type="checkbox"><span data-i18n="autoConnect">اتصال خودکار هنگام روشن شدن</span></label>
+      <label><span data-i18n="remoteDNS">DNS (از داخل تونل)</span><input name="remote_dns" dir="ltr"></label>
+      <label><span data-i18n="dnsStrategy">IPv4 / IPv6</span>
+        <select name="dns_strategy">
+          <option value="ipv4_only">IPv4 only</option>
+          <option value="prefer_ipv4">prefer IPv4</option>
+          <option value="prefer_ipv6">prefer IPv6</option>
+          <option value="ipv6_only">IPv6 only</option>
+        </select>
+      </label>
+      <label><span>MTU</span><input name="mtu" type="number" min="0" max="9000" dir="ltr" placeholder="auto"></label>
+      <label><span data-i18n="logLevel">سطح گزارش</span>
+        <select name="log_level">
+          <option>error</option><option>warn</option><option>info</option><option>debug</option>
+        </select>
+      </label>
+      <label class="wide"><span data-i18n="bypassDomains">دامنه‌های بدون VPN (هر خط یکی)</span><textarea name="bypass_domains" rows="3" dir="ltr"></textarea></label>
+      <label class="wide"><span data-i18n="bypassIPs">IPهای بدون VPN (CIDR، هر خط یکی)</span><textarea name="bypass_ips" rows="3" dir="ltr"></textarea></label>
+      <div class="row wide">
+        <button class="primary" type="submit" data-i18n="save">ذخیره</button>
+        <span id="settings-result" class="muted"></span>
+      </div>
+    </form>
+  </section>
+
+  <!-- Logs -->
+  <section class="panel card hidden" id="tab-logs">
+    <pre id="logs" dir="ltr"></pre>
+  </section>
+</main>
+
+<div id="login" class="overlay hidden">
+  <div class="card">
+    <h2 data-i18n="loginTitle">نیاز به ورود</h2>
+    <p data-i18n="loginHelp">برنامه را از منو یا با دستور زیر باز کن:</p>
+    <pre dir="ltr">panjereh gui</pre>
+  </div>
+</div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
