@@ -79,7 +79,8 @@ else
 		die "needs curl or wget"
 	fi || die "download failed"
 	(cd "$tmp" && grep " $file\$" SHA256SUMS | sha256sum -c - >/dev/null) || die "checksum mismatch: the download is damaged"
-	tar -xzf "$tmp/$file" -C "$tmp"
+	# -m: no "time stamp in the future" noise when the clock is behind
+	tar -xzmf "$tmp/$file" -C "$tmp"
 	SRC=$tmp/panjereh-linux-$ARCH
 fi
 
