@@ -10,7 +10,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/samsampour/gozar/internal/profile"
+	"github.com/samsampour/panjereh/internal/profile"
 )
 
 // Result is what Parse found.

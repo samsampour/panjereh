@@ -2,6 +2,6 @@
 /build/
 *.test
 *.out
-/gozar
+/panjereh
 /.idea/
 /.vscode/

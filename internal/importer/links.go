@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/samsampour/gozar/internal/payload"
-	"github.com/samsampour/gozar/internal/profile"
+	"github.com/samsampour/panjereh/internal/payload"
+	"github.com/samsampour/panjereh/internal/profile"
 )
 
 // ParseLink turns one share link into a profile.
@@ -343,7 +343,7 @@ func parseSocks(s string) (*profile.Profile, error) {
 	return &profile.Profile{Kind: profile.KindSOCKS, Name: l.fragment, Proxy: px}, nil
 }
 
-// parseSSH reads gozar's ssh:// link:
+// parseSSH reads panjereh's ssh:// link:
 //
 //	ssh://user:pass@host:22?tls=1&sni=x&payload=...&proxy=h:p&udpgw=7300#name
 func parseSSH(s string) (*profile.Profile, error) {

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/samsampour/gozar/internal/profile"
+	"github.com/samsampour/panjereh/internal/profile"
 )
 
 func one(t *testing.T, text string) *profile.Profile {

@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/samsampour/gozar/internal/payload"
-	"github.com/samsampour/gozar/internal/profile"
+	"github.com/samsampour/panjereh/internal/payload"
+	"github.com/samsampour/panjereh/internal/profile"
 )
 
 // dialTransport opens the byte stream the SSH protocol runs over:

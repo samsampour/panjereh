@@ -60,7 +60,7 @@ func DefaultSettings() Settings {
 		RemoteDNS:   "1.1.1.1",
 		DNSStrategy: "ipv4_only",
 		SplitMode:   SplitOff,
-		TunName:     "gozar0",
+		TunName:     "panjereh0",
 		LogLevel:    "warn",
 		UIPort:      9277,
 	}

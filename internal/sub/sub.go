@@ -10,13 +10,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/samsampour/gozar/internal/importer"
-	"github.com/samsampour/gozar/internal/profile"
+	"github.com/samsampour/panjereh/internal/importer"
+	"github.com/samsampour/panjereh/internal/profile"
 )
 
 // DefaultUA makes panels (Marzban, 3x-ui, Hiddify ...) answer with the
 // plain base64 list of share links, which every client understands.
-const DefaultUA = "v2rayN/7.10 (gozar)"
+const DefaultUA = "v2rayN/7.10 (panjereh)"
 
 // Fetched is a downloaded subscription.
 type Fetched struct {

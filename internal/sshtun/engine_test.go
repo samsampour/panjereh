@@ -23,8 +23,8 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
-	"github.com/samsampour/gozar/internal/payload"
-	"github.com/samsampour/gozar/internal/profile"
+	"github.com/samsampour/panjereh/internal/payload"
+	"github.com/samsampour/panjereh/internal/profile"
 )
 
 func listen(t *testing.T) net.Listener {

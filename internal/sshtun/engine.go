@@ -17,7 +17,7 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
-	"github.com/samsampour/gozar/internal/profile"
+	"github.com/samsampour/panjereh/internal/profile"
 )
 
 // Options configure an Engine.

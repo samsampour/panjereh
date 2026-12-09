@@ -1,4 +1,4 @@
-module github.com/samsampour/gozar
+module github.com/samsampour/panjereh
 
 go 1.27.0
 
